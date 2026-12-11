@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perodua Loan Calculator - Ainura Perodua Sales Advisor</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #020617;
+      color: #f8fafc;
+    }
+
+    /* Latar belakang gelap abstrak dengan kesan cahaya neon lembut */
+    .abstract-dark-bg {
+      background-color: #020617;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.22) 0px, transparent 50%),
+        radial-gradient(at 100% 15%, rgba(6, 182, 212, 0.18) 0px, transparent 50%),
+        radial-gradient(at 80% 90%, rgba(13, 148, 136, 0.25) 0px, transparent 55%),
+        radial-gradient(at 15% 85%, rgba(30, 41, 59, 0.8) 0px, transparent 50%);
+    }
+
+    .abstract-grid {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    .font-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Gaya khas untuk slider faedah tahunan */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #334155;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 4px solid #10b981;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 4px solid #10b981;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+      transition: transform 0.15s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between abstract-dark-bg text-slate-100 relative overflow-x-hidden">
+
+  <!-- Lapisan Corak Abstrak Latar Belakang -->
+  <div class="fixed inset-0 abstract-grid pointer-events-none z-0"></div>
+  <div class="fixed -top-32 -left-32 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none z-0"></div>
+  <div class="fixed top-1/3 -right-32 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none z-0"></div>
+  <div class="fixed -bottom-32 left-1/4 w-96 h-96 bg-teal-600/15 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+  <!-- Header Bahagian Atas (Penjenamaan Ainura Perodua Sales Advisor) -->
+  <header class="bg-slate-950/75 backdrop-blur-md border-b border-white/10 sticky top-0 z-20 shadow-lg">
+    <div class="max-w-lg lg:max-w-5xl mx-auto px-4 lg:px-6 py-3.5 flex items-center justify-between transition-all">
+      <div class="flex items-center space-x-3">
+        <!-- Ikon Logo / Monogram Ainura -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 ring-2 ring-white/20">
+          <span class="font-brand font-extrabold text-slate-950 text-lg tracking-tighter">A</span>
+        </div>
+        <div>
+          <span class="font-brand font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white via-emerald-100 to-teal-200 bg-clip-text text-transparent block leading-tight">
+            Ainura
+          </span>
+          <span class="text-[11px] font-semibold tracking-widest text-emerald-400 uppercase block mt-0.5">
+            Perodua Sales Advisor
+          </span>
+        </div>
+      </div>
+
+      <!-- Butang Reset Pantas -->
+      <button
+        type="button"
+        onclick="resetKalkulator()"
+        class="text-xs font-semibold text-emerald-100 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 px-3.5 py-1.5 rounded-xl transition cursor-pointer"
+        title="Set semula borang"
+      >
+        Reset
+      </button>
+    </div>
+  </header>
+
+  <!-- Kandungan Utama Kalkulator (1 Lajur di Mobile/Tablet, 2 Lajur Sebelah-Menyebelah di Desktop) -->
+  <main class="relative z-10 flex-grow max-w-lg lg:max-w-5xl w-full mx-auto px-4 lg:px-6 py-6 sm:py-8 lg:py-6 flex items-center">
+    <div class="w-full bg-slate-900/75 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10 p-5 sm:p-7 lg:p-8">
+      
+      <!-- Tajuk Utama -->
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-center lg:text-left bg-gradient-to-r from-white via-slate-100 to-emerald-200 bg-clip-text text-transparent mb-6 tracking-tight">
+        Perodua Loan Calculator
+      </h1>
+
+      <!-- Grid Utama: Menegak di Mobile, 2 Lajur di Desktop (lg:grid-cols-12) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+        <!-- LAJUR KIRI: Input & Tetapan Pinjaman (7/12 ruang di desktop) -->
+        <div class="lg:col-span-7">
+
+          <!-- 1. Pilih Model Kereta -->
+          <div class="mb-5">
+            <label for="modelKereta" class="block text-sm font-medium text-slate-300 mb-1.5">
+              Pilih Model Kereta
+            </label>
+            <div class="relative">
+              <select
+                id="modelKereta"
+                onchange="kemaskiniModel()"
+                class="w-full appearance-none bg-slate-800/90 border border-slate-700 text-slate-100 text-sm rounded-xl px-4 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition cursor-pointer"
+              >
+                <option value="0" data-rebate="0" data-interest="2.55">-- Pilih Varian --</option>
+                <optgroup label="Perodua Axia">
+                  <option value="35342" data-rebate="500" data-interest="2.60">Axia 1.0 G (CVT) - RM 35,342</option>
+                  <option value="40054" data-rebate="3900" data-interest="2.60">Axia 1.0 X (CVT) - RM 40,054</option>
+                  <option value="44695" data-rebate="4300" data-interest="2.60">Axia 1.0 SE (CVT) - RM 44,695</option>
+                  <option value="50863" data-rebate="4900" data-interest="2.60">Axia 1.0 AV (CVT) - RM 50,863</option>
+                </optgroup>
+                <optgroup label="Perodua Bezza">
+                  <option value="36022" data-rebate="0" data-interest="2.60">Bezza 1.0 G (MT) - RM 36,022</option>
+                  <option value="38078" data-rebate="0" data-interest="2.60">Bezza 1.0 G (AT) - RM 38,078</option>
+                  <option value="45703" data-rebate="4000" data-interest="2.60">Bezza 1.3 X (AT) - RM 45,703</option>
+                  <option value="51871" data-rebate="5000" data-interest="2.60">Bezza 1.3 AV (AT) - RM 51,871</option>
+                </optgroup>
+                <optgroup label="Perodua Myvi">
+                  <option value="48279" data-rebate="1500" data-interest="2.60">Myvi 1.3 G (CVT) - RM 48,279</option>
+                  <option value="50335" data-rebate="1500" data-interest="2.60">Myvi 1.3 G (CVT) ASA - RM 50,335</option>
+                  <option value="52853" data-rebate="1500" data-interest="2.60">Myvi 1.5 X (CVT) - RM 52,853</option>
+                  <option value="56966" data-rebate="1500" data-interest="2.60">Myvi 1.5 H (CVT) - RM 56,966</option>
+                  <option value="62106" data-rebate="1500" data-interest="2.60">Myvi 1.5 AV (CVT) - RM 62,106</option>
+                </optgroup>
+                <optgroup label="Perodua Ativa">
+                  <option value="64728" data-rebate="6500" data-interest="2.20">Ativa 1.0 Turbo X (CVT) Met - RM 64,728</option>
+                  <option value="69668" data-rebate="7000" data-interest="2.20">Ativa 1.0 Turbo H (CVT) Met - RM 69,668</option>
+                  <option value="70197" data-rebate="7000" data-interest="2.20">Ativa 1.0 Turbo H (CVT) S.Met - RM 70,197</option>
+                  <option value="75137" data-rebate="7500" data-interest="2.20">Ativa 1.0 Turbo AV (CVT) Met - RM 75,137</option>
+                  <option value="75637" data-rebate="7500" data-interest="2.20">Ativa 1.0 Turbo AV (CVT) S.Met - RM 75,637</option>
+                  <option value="75937" data-rebate="7500" data-interest="2.20">Ativa 1.0 Turbo AV (CVT) 2 Tone - RM 75,937</option>
+                </optgroup>
+                <optgroup label="Perodua Alza">
+                  <option value="64762" data-rebate="0" data-interest="2.20">Alza 1.5 X (CVT) - RM 64,762</option>
+                  <option value="70431" data-rebate="0" data-interest="2.20">Alza 1.5 H (CVT) - RM 70,431</option>
+                  <option value="78127" data-rebate="0" data-interest="2.20">Alza 1.5 AV (CVT) - RM 78,127</option>
+                </optgroup>
+                <optgroup label="Perodua Aruz">
+                  <option value="71183" data-rebate="4000" data-interest="2.20">Aruz 1.5 X (AT) - RM 71,183</option>
+                  <option value="76313" data-rebate="4000" data-interest="2.20">Aruz 1.5 AV (AT) - RM 76,313</option>
+                </optgroup>
+                <optgroup label="Perodua Traz">
+                  <option value="78758" data-rebate="1500" data-interest="2.20">Traz 1.5 X (CVT) - RM 78,758</option>
+                  <option value="83899" data-rebate="1500" data-interest="2.20">Traz 1.5 H (CVT) - RM 83,899</option>
+                  <option value="84824" data-rebate="1500" data-interest="2.20">Traz 1.5 H (CVT) 2 Tone - RM 84,824</option>
+                </optgroup>
+                <optgroup label="Lain-lain">
+                  <option value="custom" data-rebate="0" data-interest="2.55">Masukkan Harga Sendiri (Custom)</option>
+                </optgroup>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Input Harga Custom (Tersembunyi secara lalai) -->
+            <div id="bekasHargaCustom" class="hidden mt-3">
+              <label for="inputHargaCustom" class="block text-xs font-medium text-slate-400 mb-1">
+                Masukkan Harga Kereta Custom (RM)
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 text-sm font-medium">
+                  RM
+                </span>
+                <input
+                  type="number"
+                  id="inputHargaCustom"
+                  min="0"
+                  step="100"
+                  placeholder="Contoh: 55000"
+                  oninput="kiraPinjaman()"
+                  class="w-full bg-slate-800/90 border border-slate-700 text-slate-100 text-sm rounded-xl pl-10 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Paparan Harga Kereta & Rebate (Selari & Seimbang) -->
+          <div class="mb-6 grid grid-cols-2 gap-3 items-stretch">
+            <!-- Kad Harga Kereta -->
+            <div class="bg-slate-800/60 border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-1 mb-2">
+                <span class="text-xs font-medium text-slate-300 leading-snug">
+                  Harga Kereta (OTR)
+                </span>
+                <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-700/80 text-slate-300 shrink-0">
+                  With Ins.
+                </span>
+              </div>
+              <div id="paparanHarga" class="text-lg sm:text-xl font-extrabold text-emerald-400 tracking-tight">
+                RM 0.00
+              </div>
+            </div>
+
+            <!-- Kad Rebate -->
+            <div class="bg-amber-500/10 border border-amber-400/25 rounded-xl p-3.5 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-1 mb-2">
+                <span class="text-xs font-medium text-amber-200/90 leading-snug">
+                  Rebate Semasa
+                </span>
+                <span id="lencanaRebate" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-700/70 text-slate-400 border border-slate-600/50 shrink-0">
+                  Tiada
+                </span>
+              </div>
+              <div id="paparanRebate" class="text-lg sm:text-xl font-extrabold text-amber-300 tracking-tight">
+                RM 0.00
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Masukkan Deposit / Choose Down Payment -->
+          <div class="mb-6">
+            <label class="block text-sm font-medium text-slate-300 mb-2">
+              Masukkan Deposit / Choose Down Payment
+            </label>
+            <div class="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                id="btnNoDeposit"
+                onclick="pilihModDeposit('none')"
+                class="px-4 py-2.5 text-sm font-medium rounded-lg border transition border-emerald-500 bg-emerald-500/20 text-emerald-300 cursor-pointer"
+              >
+                No Down Payment
+              </button>
+              <button
+                type="button"
+                id="btnEnterDeposit"
+                onclick="pilihModDeposit('custom')"
+                class="px-4 py-2.5 text-sm font-medium rounded-lg border transition border-slate-700 bg-slate-800/80 text-slate-300 hover:bg-slate-800 cursor-pointer"
+              >
+                Enter Amount
+              </button>
+            </div>
+
+            <!-- Kotak Input Deposit & Butang Pantas 10% -->
+            <div id="bekasInputDeposit" class="hidden mt-3 space-y-2">
+              <div class="flex gap-2">
+                <div class="relative flex-grow">
+                  <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 text-sm font-medium">
+                    RM
+                  </span>
+                  <input
+                    type="number"
+                    id="inputDeposit"
+                    min="0"
+                    step="100"
+                    placeholder="0"
+                    oninput="kiraPinjaman()"
+                    class="w-full bg-slate-800/90 border border-slate-700 text-slate-100 text-sm rounded-xl pl-10 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onclick="setDeposit10Peratus()"
+                  class="px-3.5 py-2 text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 rounded-xl border border-emerald-500/40 transition whitespace-nowrap cursor-pointer"
+                >
+                  10% Deposit
+                </button>
+              </div>
+              <p id="amaranDeposit" class="hidden text-xs text-rose-400 font-medium">
+                * Jumlah deposit dan rebate melebihi harga kereta.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4. Faedah Tahunan / Annual Interest (%) -->
+          <div class="mb-6">
+            <div class="flex items-center justify-between mb-2">
+              <label for="sliderFaedah" class="text-sm font-medium text-slate-300">
+                Faedah Tahunan / Annual Interest (%)
+              </label>
+            </div>
+
+            <!-- Label Min, Nilai Semasa & Max -->
+            <div class="relative pt-7 pb-1">
+              <!-- Lencana Nilai Semasa di atas slider -->
+              <div
+                id="lencanaFaedah"
+                class="absolute top-0 -translate-x-1/2 bg-emerald-500 text-slate-950 text-xs font-extrabold px-2 py-0.5 rounded shadow-md pointer-events-none transition-all duration-75"
+                style="left: 30%;"
+              >
+                2.55%
+                <div class="w-2 h-2 bg-emerald-500 rotate-45 mx-auto -mb-1"></div>
+              </div>
+
+              <input
+                type="range"
+                id="sliderFaedah"
+                min="1.5"
+                max="5.0"
+                step="0.05"
+                value="2.55"
+                oninput="kemaskiniSlider()"
+              />
+
+              <!-- Penanda Skala Bawah -->
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1.5 font-medium select-none">
+                <span>1.5%</span>
+                <span>2.38%</span>
+                <span>3.25%</span>
+                <span>4.13%</span>
+                <span>5%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Pembayaran Balik / Repayment period -->
+          <div class="mb-6 lg:mb-0">
+            <label for="tempohPinjaman" class="block text-sm font-medium text-slate-300 mb-1.5">
+              Pembayaran Balik / Repayment period (tahun / years)
+            </label>
+            <div class="relative">
+              <select
+                id="tempohPinjaman"
+                onchange="kiraPinjaman()"
+                class="w-full appearance-none bg-slate-800/90 border border-slate-700 text-slate-100 text-sm rounded-xl px-4 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition cursor-pointer"
+              >
+                <option value="9" selected>9 Tahun</option>
+                <option value="7">7 Tahun</option>
+                <option value="5">5 Tahun</option>
+                <option value="3">3 Tahun</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- LAJUR KANAN: Kotak Keputusan & Penafian (5/12 ruang di desktop, sticky) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 flex flex-col justify-between h-full">
+
+          <!-- 6. Kotak Keputusan (Gaya Dark Glassmorphism Emerald) -->
+          <div class="bg-gradient-to-br from-emerald-950/90 via-teal-950/90 to-slate-900/95 rounded-2xl p-6 lg:p-7 text-center shadow-lg border border-emerald-500/30">
+            <h2 class="text-base sm:text-lg font-semibold text-emerald-200">
+              Bayaran Bulanan
+            </h2>
+            <div id="bayaranBulanan" class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-rose-400 my-2.5 lg:my-3.5 tracking-tight">
+              RM 0/bulan
+            </div>
+
+            <div class="space-y-3 lg:space-y-4 mt-4 pt-3.5 lg:pt-4 border-t border-emerald-500/20">
+              <div class="lg:grid lg:grid-cols-2 lg:gap-3 lg:text-center space-y-3 lg:space-y-0">
+                <div class="lg:bg-slate-950/40 lg:rounded-xl lg:p-3 lg:border lg:border-white/5">
+                  <div class="text-xs sm:text-sm lg:text-xs font-medium text-slate-300">Jumlah Bayaran</div>
+                  <div id="jumlahBayaran" class="text-base sm:text-lg font-bold text-white mt-0.5">
+                    RM 0
+                  </div>
+                </div>
+
+                <div class="lg:bg-slate-950/40 lg:rounded-xl lg:p-3 lg:border lg:border-white/5">
+                  <div class="text-xs sm:text-sm lg:text-xs font-medium text-slate-300">Jumlah Interest</div>
+                  <div id="jumlahInterest" class="text-base sm:text-lg font-bold text-white mt-0.5">
+                    RM 0
+                  </div>
+                </div>
+              </div>
+
+              <!-- Maklumat Tambahan Jumlah Pinjaman -->
+              <div class="pt-1">
+                <span id="ringkasanPinjaman" class="inline-block text-[11px] sm:text-xs bg-emerald-500/15 border border-emerald-400/25 text-emerald-200 px-3.5 py-1.5 rounded-full font-medium">
+                  Jumlah Pinjaman: RM 0
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Penafian -->
+          <div class="mt-5 lg:mt-4 lg:bg-slate-800/40 lg:border lg:border-white/5 lg:rounded-xl lg:p-3.5">
+            <p class="text-xs text-slate-400 leading-relaxed">
+              <strong class="font-semibold text-slate-200">Penafian:</strong> Kalkulator ini bertujuan sebagai panduan sahaja. Sebarang perubahan harga dan bulanan bergantung kepada promosi semasa Perodua Malaysia dan kelulusan pinjaman bank.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // Pemboleh ubah keadaan (State)
+    let modDeposit = 'none'; // 'none' atau 'custom'
+
+    /**
+     * Format nombor kepada mata wang RM (dengan atau tanpa titik perpuluhan)
+     */
+    function formatRM(nilai, perpuluhan = 0) {
+      return 'RM ' + nilai.toLocaleString('en-MY', {
+        minimumFractionDigits: perpuluhan,
+        maximumFractionDigits: perpuluhan
+      });
+    }
+
+    /**
+     * Dapatkan harga kereta semasa berdasarkan pilihan dropdown atau input custom
+     */
+    function dapatkanHargaKereta() {
+      const pilihan = document.getElementById('modelKereta').value;
+      if (pilihan === 'custom') {
+        const hargaCustom = parseFloat(document.getElementById('inputHargaCustom').value);
+        return isNaN(hargaCustom) || hargaCustom < 0 ? 0 : hargaCustom;
+      }
+      return parseFloat(pilihan) || 0;
+    }
+
+    /**
+     * Dapatkan jumlah rebate semasa bagi varian yang dipilih
+     */
+    function dapatkanRebateSemasa() {
+      const selectModel = document.getElementById('modelKereta');
+      const optionDipilih = selectModel.options[selectModel.selectedIndex];
+      if (!optionDipilih) return 0;
+      const rebate = parseFloat(optionDipilih.getAttribute('data-rebate'));
+      return isNaN(rebate) || rebate < 0 ? 0 : rebate;
+    }
+
+    /**
+     * Dikendalikan apabila dropdown model kereta berubah
+     */
+    function kemaskiniModel() {
+      const selectModel = document.getElementById('modelKereta');
+      const optionDipilih = selectModel.options[selectModel.selectedIndex];
+      const bekasCustom = document.getElementById('bekasHargaCustom');
+
+      if (selectModel.value === 'custom') {
+        bekasCustom.classList.remove('hidden');
+        document.getElementById('inputHargaCustom').focus();
+      } else {
+        bekasCustom.classList.add('hidden');
+      }
+
+      // Kemaskini kadar faedah lalai mengikut varian yang dipilih
+      const defaultInterest = optionDipilih ? parseFloat(optionDipilih.getAttribute('data-interest')) : NaN;
+      if (!isNaN(defaultInterest)) {
+        document.getElementById('sliderFaedah').value = defaultInterest.toFixed(2);
+        kemaskiniSlider();
+      } else {
+        kiraPinjaman();
+      }
+    }
+
+    /**
+     * Tukar mod deposit antara 'No Down Payment' dan 'Enter Amount'
+     */
+    function pilihModDeposit(mod) {
+      modDeposit = mod;
+      const btnNo = document.getElementById('btnNoDeposit');
+      const btnEnter = document.getElementById('btnEnterDeposit');
+      const bekasInput = document.getElementById('bekasInputDeposit');
+
+      if (mod === 'none') {
+        btnNo.className = 'px-4 py-2.5 text-sm font-medium rounded-lg border transition border-emerald-500 bg-emerald-500/20 text-emerald-300 cursor-pointer';
+        btnEnter.className = 'px-4 py-2.5 text-sm font-medium rounded-lg border transition border-slate-700 bg-slate-800/80 text-slate-300 hover:bg-slate-800 cursor-pointer';
+        bekasInput.classList.add('hidden');
+      } else {
+        btnEnter.className = 'px-4 py-2.5 text-sm font-medium rounded-lg border transition border-emerald-500 bg-emerald-500/20 text-emerald-300 cursor-pointer';
+        btnNo.className = 'px-4 py-2.5 text-sm font-medium rounded-lg border transition border-slate-700 bg-slate-800/80 text-slate-300 hover:bg-slate-800 cursor-pointer';
+        bekasInput.classList.remove('hidden');
+        document.getElementById('inputDeposit').focus();
+      }
+
+      kiraPinjaman();
+    }
+
+    /**
+     * Tetapkan deposit secara automatik kepada 10% daripada harga kereta selepas rebate
+     */
+    function setDeposit10Peratus() {
+      const harga = dapatkanHargaKereta();
+      const rebate = dapatkanRebateSemasa();
+      const hargaSelepasRebate = Math.max(0, harga - rebate);
+      const deposit10 = Math.round(hargaSelepasRebate * 0.10);
+      document.getElementById('inputDeposit').value = deposit10;
+      kiraPinjaman();
+    }
+
+    /**
+     * Kemaskini kedudukan lencana peratus dan warna trek slider faedah
+     */
+    function kemaskiniSlider() {
+      const slider = document.getElementById('sliderFaedah');
+      const lencana = document.getElementById('lencanaFaedah');
+      const min = parseFloat(slider.min);
+      const max = parseFloat(slider.max);
+      const val = parseFloat(slider.value);
+
+      const peratusPosisi = ((val - min) / (max - min)) * 100;
+
+      // Kemaskini teks & posisi lencana
+      lencana.innerHTML = `${val % 1 === 0 ? val.toFixed(1) : val}%<div class="w-2 h-2 bg-emerald-500 rotate-45 mx-auto -mb-1"></div>`;
+      lencana.style.left = `calc(${peratusPosisi}% + ${11 - peratusPosisi * 0.22}px)`;
+
+      // Warna hijau emerald pada trek sebelah kiri
+      slider.style.background = `linear-gradient(to right, #10b981 0%, #10b981 ${peratusPosisi}%, #334155 ${peratusPosisi}%, #334155 100%)`;
+
+      kiraPinjaman();
+    }
+
+    /**
+     * Formula pengiraan pinjaman sewa beli (Hire Purchase - Flat Rate)
+     */
+    function kiraPinjaman() {
+      const hargaKereta = dapatkanHargaKereta();
+      const rebateSemasa = dapatkanRebateSemasa();
+
+      // Kemaskini paparan harga OTR & rebate semasa secara serta-merta
+      document.getElementById('paparanHarga').textContent = formatRM(hargaKereta, 2);
+      document.getElementById('paparanRebate').textContent = formatRM(rebateSemasa, 2);
+
+      // Kemaskini lencana status rebate (Promo / Tiada)
+      const lencanaRebate = document.getElementById('lencanaRebate');
+      if (rebateSemasa > 0) {
+        lencanaRebate.textContent = 'Promo';
+        lencanaRebate.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0';
+      } else {
+        lencanaRebate.textContent = 'Tiada';
+        lencanaRebate.className = 'text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-700/70 text-slate-400 border border-slate-600/50 shrink-0';
+      }
+
+      // Kira deposit
+      let deposit = 0;
+      const amaranDeposit = document.getElementById('amaranDeposit');
+      if (modDeposit === 'custom') {
+        const nilaiInput = parseFloat(document.getElementById('inputDeposit').value);
+        deposit = isNaN(nilaiInput) || nilaiInput < 0 ? 0 : nilaiInput;
+
+        if ((deposit + rebateSemasa) > hargaKereta && hargaKereta > 0) {
+          amaranDeposit.classList.remove('hidden');
+        } else {
+          amaranDeposit.classList.add('hidden');
+        }
+      } else {
+        amaranDeposit.classList.add('hidden');
+      }
+
+      const kadarFaedah = parseFloat(document.getElementById('sliderFaedah').value) || 0;
+      const tempohTahun = parseInt(document.getElementById('tempohPinjaman').value) || 9;
+
+      // Pengiraan teras (tolak rebate dan deposit daripada harga kereta)
+      const jumlahPinjaman = Math.max(0, hargaKereta - rebateSemasa - deposit);
+      const jumlahInterest = jumlahPinjaman * (kadarFaedah / 100) * tempohTahun;
+      const jumlahBayaran = jumlahPinjaman + jumlahInterest;
+      const bayaranBulanan = tempohTahun > 0 ? jumlahBayaran / (tempohTahun * 12) : 0;
+
+      // Papar keputusan ke skrin
+      document.getElementById('bayaranBulanan').textContent = `${formatRM(Math.round(bayaranBulanan), 0)}/bulan`;
+      document.getElementById('jumlahBayaran').textContent = formatRM(Math.round(jumlahBayaran), 0);
+      document.getElementById('jumlahInterest').textContent = formatRM(Math.round(jumlahInterest), 0);
+      document.getElementById('ringkasanPinjaman').textContent = `Jumlah Pinjaman: ${formatRM(Math.round(jumlahPinjaman), 0)}`;
+    }
+
+    /**
+     * Set semula semua input kepada keadaan asal
+     */
+    function resetKalkulator() {
+      document.getElementById('modelKereta').value = '0';
+      document.getElementById('inputHargaCustom').value = '';
+      document.getElementById('bekasHargaCustom').classList.add('hidden');
+      document.getElementById('inputDeposit').value = '';
+      document.getElementById('sliderFaedah').value = '2.55';
+      document.getElementById('tempohPinjaman').value = '9';
+      pilihModDeposit('none');
+      kemaskiniSlider();
+    }
+
+    // Inisialisasi awal semasa halaman dimuatkan
+    window.addEventListener('DOMContentLoaded', () => {
+      kemaskiniSlider();
+    });
+  </script>
+</body>
+</html>
